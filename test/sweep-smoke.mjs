@@ -438,6 +438,12 @@ try {
     assert.equal(existsSync(join(PKG_DIR, 'README.md')), true)
     assert.equal(existsSync(join(PKG_DIR, 'README.zh.md')), true)
     assert.ok(Array.isArray(pkg.files) && pkg.files.includes('docs'))
+    assert.ok(pkg.files.includes('screenshots.json'))
+    const shots = JSON.parse(readFileSync(join(PKG_DIR, 'screenshots.json'), 'utf-8'))
+    assert.ok(Array.isArray(shots) && shots.length > 0)
+    for (const rel of shots) {
+      assert.equal(existsSync(join(PKG_DIR, rel)), true, `missing screenshot: ${rel}`)
+    }
 
     for (const locName of ['en.json', 'zh.json']) {
       const loc = JSON.parse(readFileSync(join(PKG_DIR, 'locale', locName), 'utf-8'))

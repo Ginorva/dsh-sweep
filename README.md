@@ -8,6 +8,14 @@ English | [中文](./README.zh.md) | [GitHub](https://github.com/Ginorva/dsh-swe
 
 ![dsh-sweep preview](./docs/preview.svg)
 
+## Screenshots
+
+> Rendered from the plugin stylesheet with sanitized demo workspaces (`api-gateway`, `ml-sandbox`, `web-app`, `docs-site`).
+
+| All-projects batch cleanup (Dark) | Reversible quarantine & opt-in auto-guard (Light) |
+| :---: | :---: |
+| ![dsh-sweep dark theme all-projects batch cleanup](./docs/assets/sweep-all-projects-dark.png) | ![dsh-sweep light theme quarantine confirmation and auto tab](./docs/assets/sweep-quarantine-auto-light.png) |
+
 ## Why dsh-sweep
 
 AI coding sessions leave behind `__pycache__/`, `.pytest_cache/`, `msedgedriver/`, `se-metadata.json`, leaked `Microsoft/Windows/` caches, `*.tmp`, and loose scratch scripts. Deleting blindly is dangerous — `dsh-sweep` keeps cleanup fast, visible, and reversible right inside DeepSeek Harness.

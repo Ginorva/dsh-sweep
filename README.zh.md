@@ -8,6 +8,14 @@
 
 ![dsh-sweep 预览图](./docs/preview.svg)
 
+## 界面预览
+
+> 以下截图由插件真实样式表以脱敏示例工作区（`api-gateway`、`ml-sandbox`、`web-app`、`docs-site`）渲染，不包含任何真实路径或隐私信息。
+
+| 全部项目批量清理（深色主题） | 可逆隔离区二次确认 & 可选自动护航（浅色主题） |
+| :---: | :---: |
+| ![dsh-sweep 深色主题全部项目批量清理](./docs/assets/sweep-all-projects-dark.png) | ![dsh-sweep 浅色主题隔离区二次确认与自动护航](./docs/assets/sweep-quarantine-auto-light.png) |
+
 ## 核心能力
 
 - **全局可拖动悬浮球（`shell.overlay`）**：
