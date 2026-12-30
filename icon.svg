@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="brush" x1="34" y1="54" x2="80" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#bg)"/>
+  <!-- handle -->
+  <path d="M84 26 L58 60" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+  <!-- ferrule -->
+  <path d="M48 56 L68 70" stroke="#0f172a" stroke-opacity="0.35" stroke-width="9" stroke-linecap="round"/>
+  <!-- bristles -->
+  <path d="M46 58 L26 86 C34 96 46 102 60 100 L68 72 Z" fill="url(#brush)"/>
+  <path d="M41 72 L34 89" stroke="#d97706" stroke-width="3.2" stroke-linecap="round" opacity="0.7"/>
+  <path d="M51 77 L45 96" stroke="#d97706" stroke-width="3.2" stroke-linecap="round" opacity="0.7"/>
+  <!-- sparkles -->
+  <path d="M92 54 L94.8 61.2 L102 64 L94.8 66.8 L92 74 L89.2 66.8 L82 64 L89.2 61.2 Z" fill="#ffffff"/>
+  <path d="M34 32 L36 37 L41 39 L36 41 L34 46 L32 41 L27 39 L32 37 Z" fill="#e0f2fe"/>
+</svg>

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Temp file sweep",
+    "description": "Draggable floating orb for DeepSeek Harness: scans leftover temporary and cache files in the active workspace with three-tier safety classification, moves selected items to a reversible quarantine, supports one-click restore, and requires explicit confirmation for permanent deletion."
+  }
+}

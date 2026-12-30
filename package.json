@@ -1,0 +1,71 @@
+{
+  "name": "dsh-sweep",
+  "version": "0.1.0",
+  "description": "Draggable floating orb cleaner for DeepSeek Harness: smart temp/cache scanning with nested-Git noise filtering, multi-project batch sweep, reversible quarantine with one-click restore, confirmed purge, and opt-in safe auto-quarantine.",
+  "license": "MIT",
+  "author": "Ginorva",
+  "type": "module",
+  "main": "lib/index.js",
+  "homepage": "https://github.com/Ginorva/dsh-sweep#readme",
+  "bugs": {
+    "url": "https://github.com/Ginorva/dsh-sweep/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ginorva/dsh-sweep.git"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "cleanup",
+    "cache",
+    "quarantine",
+    "workspace",
+    "productivity"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.5 || >=0.4.0-alpha.1 <0.5.0-0",
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale/*.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node --check lib/rules.js && node --check lib/scanner.js && node --check lib/quarantine.js && node --check lib/auto.js && node --check lib/tools.js && node --check lib/index.js && node --check lib/client.js",
+    "test": "node test/sweep-smoke.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    },
+    "manifestVersion": 1
+  }
+}

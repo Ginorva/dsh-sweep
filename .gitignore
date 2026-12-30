@@ -1,0 +1,8 @@
+node_modules/
+.dsh-sweep/
+.test-tmp-parent/
+*.bak
+*.tmp*
+*.log
+.DS_Store
+Thumbs.db
