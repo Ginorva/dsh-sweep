@@ -435,6 +435,26 @@ try {
     assert.equal(existsSync(join(PKG_DIR, 'icon.svg')), true)
     assert.equal(existsSync(join(PKG_DIR, 'locale', 'zh.json')), true)
     assert.equal(existsSync(join(PKG_DIR, 'locale', 'en.json')), true)
+    assert.equal(existsSync(join(PKG_DIR, 'README.md')), true)
+    assert.equal(existsSync(join(PKG_DIR, 'README.zh.md')), true)
+    assert.ok(Array.isArray(pkg.files) && pkg.files.includes('docs'))
+
+    for (const locName of ['en.json', 'zh.json']) {
+      const loc = JSON.parse(readFileSync(join(PKG_DIR, 'locale', locName), 'utf-8'))
+      assert.ok(loc.meta && loc.meta.title && loc.meta.description && loc.meta.detail)
+      const detailPath = join(PKG_DIR, loc.meta.detail)
+      assert.equal(existsSync(detailPath), true, `missing detail doc: ${loc.meta.detail}`)
+      const detailBody = readFileSync(detailPath, 'utf-8').trim()
+      const imgMatch = detailBody.match(/^!\[[^\]]+\]\(([^)]+)\)$/)
+      assert.ok(imgMatch, `${loc.meta.detail} must be a single image line`)
+      const imgPath = join(dirname(detailPath), imgMatch[1])
+      assert.equal(existsSync(imgPath), true, `missing detail image: ${imgPath}`)
+      if (imgPath.endsWith('.svg')) {
+        const svg = readFileSync(imgPath, 'utf-8')
+        assert.match(svg, /width="640"\s+height="360"\s+viewBox="0 0 640 360"/)
+        assert.equal(/<(text|foreignObject|script)\b/i.test(svg), false)
+      }
+    }
 
     let loadedDef = null
     const fakeReact = {

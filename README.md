@@ -1,59 +1,91 @@
 # dsh-sweep
 
-[GitHub](https://github.com/Ginorva/dsh-sweep) | [Gitee](https://gitee.com/ginorva/dsh-sweep)
+[![license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
-DSH 全局**可拖动悬浮球**临时文件清理插件（零外部依赖，Node.js `>= 20`）。
+> Draggable floating orb cleaner for DeepSeek Harness: scan leftover temporary and cache files with nested-Git noise filtering, batch-clean across all workspaces, move items into a reversible quarantine with one-click restore, and purge only after explicit confirmation.
 
-> 每次对话开发完新功能后，工程里总会多出缓存目录、自动化驱动残留、调试脚本或临时文件。点一下悬浮球即可扫描分级，默认**移入隔离区**（随时可一键恢复），**彻底删除**必须人工二次确认。
+English | [中文](./README.zh.md) | [GitHub](https://github.com/Ginorva/dsh-sweep) | [Gitee](https://gitee.com/ginorva/dsh-sweep)
 
-## 核心能力
+![dsh-sweep preview](./docs/preview.svg)
 
-- **全局可拖动悬浮球（`shell.overlay`）**：
-  - 拖动与点击互不打架（`>5px` 才算拖动），松手自动贴边吸附（左/右）并限位在视口内，位置记住在 `localStorage`（`dsh-sweep:ui:v1`）。
-  - 弹窗根据停靠边与上下位置**反向展开**，不挡屏幕、不超出视口。
-  - 右键菜单支持：立即重新扫描、打开隔离区、切换左右停靠、暂时隐藏（保留极窄边缘唤回条，也支持 `Ctrl+Shift+Alt+K` 唤回）。
-  - 跟随 DSH 深浅色主题 Token（`--dsw-alias-*`）。
-- **三档安全识别（防误删底座）**：
-  - 🟢 **确定缓存 / 残留（默认勾选）**：`__pycache__/`、`.pytest_cache/`、`.mypy_cache/`、`.ruff_cache/`、`test-results/`、`playwright-report/`、`.playwright-mcp/`、`msedgedriver/`、`chromedriver/`、`geckodriver/`、`Microsoft/Windows/`、`se-metadata.json`、`*.pyc`、`*.tmp`、`Thumbs.db` 等。
-  - 🟡 **疑似临时物 / 未跟踪（默认不勾选）**：`tmp_*`、`debug_*`、`scratch*`、`*.bak`、`*.log`、调试截图及 Git 未跟踪的疑似临时脚本。
-  - 🔴 **硬保护（永不触碰）**：`.git/`、`.dsh-sweep/`、`.dsh-progress/`、`.dsh-automation/`、`node_modules/`、`.venv/`、`.env*`、密钥/证书/恢复码等敏感文件，以及符号链接与越界路径。
-- **可逆隔离区 + 二次确认彻底删除**：
-  - 清理默认**移入 `<工作区>/.dsh-sweep/trash/<batchId>/`** 并保存 `manifest.json`，支持一键「恢复到原位」（原位置已有同名文件时拒绝覆盖并报冲突）。
-  - 「彻底删除」与「清空隔离区」在界面内触发**显式红色二次确认框**，宿主 API 强制校验 `confirm: true`，且**刻意不向 Agent 暴露彻底删除工具**。
-- **单项目 & 全部项目批量模式**：
-  - 顶部下拉支持切到 **`🌐 全部项目 (N)`**，一次扫描所有已检测到的 DSH 工作区，按项目折叠展示（干净项目自动折成一行摘要）。
-  - 🟢 确定项 与 🟡 疑似项 均有独立的 **全选 / 清空** 按钮，支持按项目或全局一键批量移入各自隔离区，并支持一键「全部撤销」与二次确认清空全部项目隔离区。
-- **进阶「自动移入隔离区」（默认关闭）**：
-  - 「自动」页签提供显式开关、可勾选的巡检范围（不默认全选所有工作区）、巡检间隔（15 分钟 / 30 分钟 / 1 小时 / 3 小时）+「立即巡检一次」。
-  - **安全红线**：自动护航严格仅移入 🟢 `safe` 确定缓存项，**绝不碰 `suspect` 疑似项、绝不彻底删除**；无残留时不建 `.dsh-sweep/` 目录；配置保存在 `~/.dsh/dsh-sweep/config.json`（可用 `DSH_SWEEP_CONFIG` 覆盖）。
-- **原生 Agent 工具**：
-  - `sweep_scan`：只读扫描工作区，输出分级清单；
-  - `sweep_trash`：只读查看隔离区批次；
-  - `sweep_clean`：仅将明确列出的相对路径移入隔离区（禁通配符、禁永久删除）。
+## Why dsh-sweep
+
+AI coding sessions leave behind `__pycache__/`, `.pytest_cache/`, `msedgedriver/`, `se-metadata.json`, leaked `Microsoft/Windows/` caches, `*.tmp`, and loose scratch scripts. Deleting blindly is dangerous — `dsh-sweep` keeps cleanup fast, visible, and reversible right inside DeepSeek Harness.
+
+## Features
+
+- **Draggable floating orb (`shell.overlay`)**:
+  - Drag freely (5 px threshold separates drag from click), auto-snap to left/right edge, clamp inside viewport, and persist position in `localStorage` (`dsh-sweep:ui:v1`).
+  - Popover opens opposite the docked edge and flips automatically near the bottom.
+  - Right-click menu: rescan, scan all projects, open quarantine, auto-guard settings, switch edge, or hide orb (leaves a slim edge pull-tab; **`Ctrl+Shift+Alt+K`** always brings it back).
+  - Follows DSH native light/dark theme tokens (`--dsw-alias-*`).
+- **Three-tier safety classification with low false positives**:
+  - 🟢 **Safe (checked by default)**: `__pycache__/`, `.pytest_cache/`, `.mypy_cache/`, `.ruff_cache/`, `.nyc_output/`, `test-results/`, `playwright-report/`, `.playwright-mcp/`, `msedgedriver/`, `chromedriver/`, `geckodriver/`, `Microsoft/Windows/`, `se-metadata.json`, `*.pyc`, `*.tmp`, `Thumbs.db`, etc.
+  - 🟡 **Suspect (unchecked by default)**: `tmp_*`, `temp_*`, `scratch*`, orphan `*.bak`, `*.orig`, `*.rej`, `*.swp`, `*.log`, debug screenshots, and Git-untracked scratch scripts.
+  - 🔴 **Hard-protected (never touched)**: `.git/`, `.hg/`, `.svn/`, `.dsh-*` (including `.dsh-sweep/`, `.dsh-progress/`, `.dsh-automation/`, `.dsh-alchemy/`), `node_modules/`, `.venv/`, `.env*`, private keys, credentials, recovery-code files, symlinks, and Windows junctions (`dirent.isSymbolicLink()` + `realpathSync.native()`).
+  - **Built-in noise reduction**: skips archive/backup folders (`_archive/`, `archive/`, `backup/`, `*-backup/`), test fixtures (`fixtures/`, `testdata/`), atomic-write `.bak` sidecars (`docs/` backups whose sibling file exists), source-dir `debug_*` modules, and **Git-tracked files** (including **nested Git repositories** inside a multi-project parent workspace).
+- **Single-project & All-projects batch mode**:
+  - Switch the workspace dropdown to **`All projects (N)`** to scan every detected DSH workspace at once, grouped by collapsible project cards (clean projects collapse into a one-line summary).
+  - Independent **Select all / Clear** for both **Safe** and **Suspect** tiers, globally and per project.
+  - Each project keeps its own independent quarantine under `<project>/.dsh-sweep/trash/<batchId>/`.
+- **Reversible quarantine & two-step permanent purge**:
+  - Cleaning moves selected items to `<project>/.dsh-sweep/trash/<batchId>/` with a `manifest.json`.
+  - One-click **Restore** returns items without overwriting existing collisions (conflicts are reported clearly).
+  - Permanent deletion (`purge` / `purge-all`) requires an explicit **in-card two-step confirmation** and server-side `confirm: true`.
+  - Clear, human-readable error reporting for locked Windows files (`EBUSY` / `EPERM` / `EACCES`).
+- **Opt-in safe auto-quarantine (`Auto` tab)**:
+  - **Off by default**; users explicitly select which workspaces to watch (never auto-adds all workspaces).
+  - Configurable interval (`15 / 30 / 60 / 180 min`) and a **Run once now** button.
+  - Strictly moves **🟢 safe** items into quarantine only — never touches suspect items and never permanently deletes.
+  - Config stored locally at `~/.dsh/dsh-sweep/config.json` (override with `DSH_SWEEP_CONFIG`).
+- **Native Agent tools**:
+  - `sweep_scan` (read-only), `sweep_trash` (read-only), and `sweep_clean` (moves explicitly listed paths to quarantine only).
+  - Permanent deletion is intentionally **not** exposed as an Agent tool.
+
+## Installation
+
+### From local directory (development / pre-release)
+
+1. Clone this repository:
+
+   ```bash
+   git clone https://github.com/Ginorva/dsh-sweep.git
+   ```
+
+2. In DeepSeek Harness, open **Plugins → Add plugin** and select the `dsh-sweep` directory (or install via `plugin_manager` `install_bundle`).
+3. The floating orb appears on the left edge (`Ctrl+Shift+Alt+K` to toggle).
+
+> Targets DeepSeek Harness `^0.3.0-rc.5 || >=0.4.0-alpha.1 <0.5.0-0` and Node.js `>=20`. Zero external dependencies.
 
 ## HTTP API
 
-| 路由 | 方法 | 说明 |
+| Route | Method | Description |
 |---|---|---|
-| `/api/sweep/scan?session=<id>&path=<dir>` | `GET` | 只读扫描工作区 |
-| `/api/sweep/trash?session=<id>&path=<dir>` | `GET` | 查看隔离区批次 |
-| `/api/sweep/clean` | `POST` | 移入隔离区（`{ path, paths: string[] }`） |
-| `/api/sweep/restore` | `POST` | 恢复批次（`{ path, batchId }`，遇冲突不覆盖） |
-| `/api/sweep/purge` | `POST` | 彻底删除（`{ path, batchId \| all:true, confirm:true }`） |
-| `/api/sweep/scan-all` | `POST` | 批量只读扫描多个工作区（`{ paths }`） |
-| `/api/sweep/clean-all` | `POST` | 按项目批量移入各自隔离区（`{ targets }`） |
-| `/api/sweep/trash-all` | `POST` | 汇总多个工作区隔离区（`{ paths }`） |
-| `/api/sweep/purge-all` | `POST` | 清空多个工作区隔离区（`{ paths, confirm:true }`） |
-| `/api/sweep/auto` | `GET`/`POST` | 读取/更新自动护航配置 |
-| `/api/sweep/auto/run` | `POST` | 立即执行一次自动移入隔离区（仅限 `safe`） |
+| `/api/sweep/scan?session=<id>&path=<dir>` | `GET` | Read-only scan for one workspace |
+| `/api/sweep/trash?session=<id>&path=<dir>` | `GET` | List quarantine batches for one workspace |
+| `/api/sweep/clean` | `POST` | Move selected relative paths to quarantine |
+| `/api/sweep/restore` | `POST` | Restore one batch (refuses to overwrite collisions) |
+| `/api/sweep/purge` | `POST` | Permanently delete batch or empty trash (`confirm: true` required) |
+| `/api/sweep/scan-all` | `POST` | Batch read-only scan across workspaces |
+| `/api/sweep/clean-all` | `POST` | Move selected items per project into each project's quarantine |
+| `/api/sweep/trash-all` | `POST` | Aggregate quarantine batches across workspaces |
+| `/api/sweep/purge-all` | `POST` | Empty quarantine across workspaces (`confirm: true` required) |
+| `/api/sweep/auto` | `GET` / `POST` | Read or update opt-in auto-quarantine config |
+| `/api/sweep/auto/run` | `POST` | Run one safe-only quarantine pass on specified workspaces |
 
-## 安装
+## Privacy & Security
 
-将本目录添加到 DSH **Plugins → Add plugin**（或本地开发目录链接），启用后悬浮球立即生效（默认出现在左侧边缘偏下，可自由拖动并记住位置，按 `Ctrl+Shift+Alt+K` 可唤回）。
+- 100% local execution; zero external network requests.
+- Strict workspace path fencing: rejects `..`, absolute paths, drive roots, symlinks, Windows junctions, `.dsh-*` plugin data dirs, and sensitive credential/key filenames.
+- Rollback: disable or remove `dsh-sweep` from **Plugins**; any quarantined items remain intact in `<project>/.dsh-sweep/trash/` until you restore or delete them.
 
-## 验证
+## Tests
 
 ```bash
 npm run check
 npm test
 ```
+
+## License
+
+[MIT](./LICENSE) © 2026 Ginorva

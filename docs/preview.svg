@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="orbGrad" x1="60" y1="220" x2="108" y2="268" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="accentBtn" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="bristle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <filter id="shadow" x="-12%" y="-12%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#020617" flood-opacity="0.45"/>
+    </filter>
+    <filter id="orbShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#020617" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- outer frame -->
+  <rect width="640" height="360" rx="18" fill="url(#bg)"/>
+  <rect x="0.5" y="0.5" width="639" height="359" rx="17.5" stroke="#334155" stroke-opacity="0.6"/>
+
+  <!-- subtle background DSH window skeleton -->
+  <rect x="32" y="32" width="576" height="296" rx="12" fill="#0b1220" stroke="#1e293b"/>
+  <!-- left sidebar strip -->
+  <rect x="32" y="32" width="120" height="296" rx="12" fill="#0f172a"/>
+  <rect x="140" y="32" width="12" height="296" fill="#0f172a"/>
+  <line x1="152" y1="32" x2="152" y2="328" stroke="#1e293b"/>
+  <!-- sidebar placeholder bars -->
+  <rect x="48" y="54" width="64" height="8" rx="4" fill="#334155" opacity="0.65"/>
+  <rect x="48" y="76" width="84" height="10" rx="5" fill="#1e293b"/>
+  <rect x="48" y="96" width="76" height="10" rx="5" fill="#1e293b"/>
+  <rect x="48" y="116" width="88" height="10" rx="5" fill="#1e293b"/>
+  <rect x="48" y="148" width="54" height="7" rx="3.5" fill="#334155" opacity="0.5"/>
+  <rect x="48" y="166" width="82" height="9" rx="4.5" fill="#1e293b"/>
+  <rect x="48" y="184" width="68" height="9" rx="4.5" fill="#1e293b"/>
+
+  <!-- faint main workspace chat lines behind popover -->
+  <rect x="180" y="58" width="180" height="10" rx="5" fill="#1e293b"/>
+  <rect x="180" y="80" width="260" height="8" rx="4" fill="#1e293b" opacity="0.7"/>
+  <rect x="180" y="98" width="220" height="8" rx="4" fill="#1e293b" opacity="0.55"/>
+  <rect x="180" y="290" width="400" height="24" rx="8" fill="#111827" stroke="#1e293b"/>
+
+  <!-- dashed drag trajectory hint -->
+  <path d="M58 176 Q46 210 58 242" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round" opacity="0.65"/>
+  <circle cx="58" cy="176" r="6" fill="#0ea5e9" fill-opacity="0.22" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="2 2"/>
+
+  <!-- floating draggable orb -->
+  <g filter="url(#orbShadow)">
+    <circle cx="62" cy="244" r="26" fill="url(#orbGrad)"/>
+    <circle cx="62" cy="244" r="25" stroke="#e0f2fe" stroke-opacity="0.45" stroke-width="1.5"/>
+    <!-- broom icon -->
+    <path d="M72 231 L59 248" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M55 245 L64 252" stroke="#0f172a" stroke-opacity="0.35" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M54 246 L46 257 C50 261 55 263 61 262 L64 252 Z" fill="url(#bristle)"/>
+    <path d="M74 243 L75.2 246 L78.2 247.2 L75.2 248.4 L74 251.4 L72.8 248.4 L69.8 247.2 L72.8 246 Z" fill="#ffffff"/>
+  </g>
+  <!-- orb emerald count badge -->
+  <circle cx="83" cy="224" r="10" fill="#10b981" stroke="#0f172a" stroke-width="2"/>
+  <path d="M79 224.2 L81.8 227 L87 221.2" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- orb auto-guard dot -->
+  <circle cx="43" cy="262" r="5" fill="#0ea5e9" stroke="#0f172a" stroke-width="2"/>
+
+  <!-- connector curve from orb to popover -->
+  <path d="M90 244 L112 244" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- main popover card -->
+  <g filter="url(#shadow)">
+    <rect x="112" y="50" width="292" height="260" rx="14" fill="#182234" stroke="#334155" stroke-width="1.2"/>
+    <!-- header -->
+    <rect x="112" y="50" width="292" height="38" rx="14" fill="#1e293b"/>
+    <rect x="112" y="74" width="292" height="14" fill="#1e293b"/>
+    <line x1="112" y1="88" x2="404" y2="88" stroke="#334155" stroke-opacity="0.75"/>
+    <circle cx="132" cy="69" r="8" fill="#0ea5e9" fill-opacity="0.22"/>
+    <path d="M135 65 L129.5 72" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="130" cy="72" r="2.2" fill="#fbbf24"/>
+    <rect x="148" y="64" width="88" height="10" rx="5" fill="#e2e8f0" opacity="0.88"/>
+    <!-- header action dots -->
+    <rect x="352" y="62" width="14" height="14" rx="4" fill="#334155" opacity="0.8"/>
+    <path d="M359 65.5 A3.5 3.5 0 1 1 355.8 68" stroke="#cbd5e1" stroke-width="1.4" stroke-linecap="round"/>
+    <rect x="374" y="62" width="14" height="14" rx="4" fill="#334155" opacity="0.8"/>
+    <path d="M378.5 66.5 L383.5 71.5 M383.5 66.5 L378.5 71.5" stroke="#cbd5e1" stroke-width="1.4" stroke-linecap="round"/>
+
+    <!-- workspace selector bar -->
+    <rect x="126" y="98" width="218" height="22" rx="6" fill="#0f172a" stroke="#334155"/>
+    <circle cx="138" cy="109" r="4" fill="#38bdf8" opacity="0.8"/>
+    <rect x="148" y="105.5" width="108" height="7" rx="3.5" fill="#94a3b8" opacity="0.85"/>
+    <path d="M328 107 L332 111 L336 107" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="350" y="98" width="40" height="22" rx="6" fill="#1e293b" stroke="#334155"/>
+    <rect x="360" y="106" width="20" height="6" rx="3" fill="#94a3b8" opacity="0.7"/>
+
+    <!-- 3 tabs -->
+    <line x1="112" y1="149" x2="404" y2="149" stroke="#334155" stroke-opacity="0.7"/>
+    <rect x="128" y="131" width="52" height="7" rx="3.5" fill="#38bdf8"/>
+    <rect x="124" y="147" width="60" height="2.5" rx="1.25" fill="#0ea5e9"/>
+    <rect x="200" y="131" width="48" height="7" rx="3.5" fill="#64748b"/>
+    <rect x="268" y="131" width="38" height="7" rx="3.5" fill="#64748b"/>
+
+    <!-- safe section header -->
+    <circle cx="132" cy="166" r="4.5" fill="#10b981"/>
+    <rect x="143" y="162.5" width="84" height="7" rx="3.5" fill="#cbd5e1" opacity="0.85"/>
+    <rect x="356" y="162.5" width="32" height="7" rx="3.5" fill="#38bdf8" opacity="0.85"/>
+
+    <!-- safe row 1 (checked) -->
+    <rect x="126" y="177" width="264" height="28" rx="7" fill="#0f172a" stroke="#10b981" stroke-opacity="0.35"/>
+    <rect x="135" y="185" width="12" height="12" rx="3" fill="#0ea5e9"/>
+    <path d="M138 191 L140.2 193.2 L144.2 188.8" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="155" y="184" width="118" height="6.5" rx="3.2" fill="#e2e8f0" opacity="0.9"/>
+    <rect x="155" y="194" width="66" height="4.5" rx="2.2" fill="#64748b"/>
+    <rect x="348" y="188" width="34" height="6" rx="3" fill="#94a3b8" opacity="0.75"/>
+
+    <!-- safe row 2 (checked) -->
+    <rect x="126" y="210" width="264" height="28" rx="7" fill="#0f172a" stroke="#10b981" stroke-opacity="0.35"/>
+    <rect x="135" y="218" width="12" height="12" rx="3" fill="#0ea5e9"/>
+    <path d="M138 224 L140.2 226.2 L144.2 221.8" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="155" y="217" width="102" height="6.5" rx="3.2" fill="#e2e8f0" opacity="0.9"/>
+    <rect x="155" y="227" width="54" height="4.5" rx="2.2" fill="#64748b"/>
+    <rect x="352" y="221" width="30" height="6" rx="3" fill="#94a3b8" opacity="0.75"/>
+
+    <!-- suspect row (unchecked, amber) -->
+    <rect x="126" y="244" width="264" height="24" rx="7" fill="#0f172a" stroke="#f59e0b" stroke-opacity="0.35"/>
+    <rect x="135" y="250" width="12" height="12" rx="3" fill="none" stroke="#f59e0b" stroke-width="1.4"/>
+    <rect x="155" y="253" width="110" height="6" rx="3" fill="#fde68a" opacity="0.8"/>
+    <rect x="356" y="253" width="26" height="6" rx="3" fill="#f59e0b" opacity="0.7"/>
+
+    <!-- footer -->
+    <line x1="112" y1="276" x2="404" y2="276" stroke="#334155" stroke-opacity="0.75"/>
+    <rect x="126" y="289" width="90" height="7" rx="3.5" fill="#64748b"/>
+    <rect x="292" y="281" width="98" height="22" rx="6" fill="url(#accentBtn)"/>
+    <rect x="311" y="289" width="60" height="6" rx="3" fill="#ffffff" opacity="0.92"/>
+  </g>
+
+  <!-- right side close-up: Quarantine & Restore + Two-step Purge flow -->
+  <path d="M408 190 L432 190" stroke="#10b981" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M426 184 L433 190 L426 196" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- quarantine card -->
+  <g filter="url(#shadow)">
+    <rect x="436" y="106" width="164" height="86" rx="12" fill="#182234" stroke="#10b981" stroke-opacity="0.55" stroke-width="1.2"/>
+    <rect x="450" y="120" width="22" height="22" rx="6" fill="#10b981" fill-opacity="0.18"/>
+    <!-- box icon -->
+    <path d="M455 128 L461 125 L467 128 L467 135 L461 138 L455 135 Z" stroke="#10b981" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M455 128 L461 131 L467 128 M461 131 L461 138" stroke="#10b981" stroke-width="1.3"/>
+    <rect x="480" y="124" width="76" height="7" rx="3.5" fill="#e2e8f0" opacity="0.88"/>
+    <rect x="480" y="135" width="52" height="5" rx="2.5" fill="#64748b"/>
+    <!-- restore button -->
+    <rect x="450" y="156" width="64" height="22" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.65"/>
+    <path d="M462 167 A5 5 0 1 1 467 172" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M460 164 L462 167.5 L465.5 166" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="474" y="164" width="30" height="6" rx="3" fill="#bae6fd" opacity="0.85"/>
+    <!-- purge trigger -->
+    <rect x="522" y="156" width="64" height="22" rx="6" fill="#0f172a" stroke="#ef4444" stroke-opacity="0.65"/>
+    <rect x="536" y="164" width="36" height="6" rx="3" fill="#fca5a5" opacity="0.9"/>
+  </g>
+
+  <!-- two-step confirm card -->
+  <path d="M518 196 L518 214" stroke="#ef4444" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
+  <g filter="url(#shadow)">
+    <rect x="436" y="218" width="164" height="68" rx="12" fill="#2a161c" stroke="#ef4444" stroke-opacity="0.65" stroke-width="1.2"/>
+    <!-- shield alert icon -->
+    <path d="M461 232 L471 236 V243 C471 249 466.5 253.2 461 255 C455.5 253.2 451 249 451 243 V236 Z" fill="#ef4444" fill-opacity="0.2" stroke="#ef4444" stroke-width="1.5" stroke-linejoin="round"/>
+    <line x1="461" y1="239" x2="461" y2="245" stroke="#fca5a5" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="461" cy="249" r="1.2" fill="#fca5a5"/>
+    <rect x="480" y="236" width="96" height="6.5" rx="3.2" fill="#fecaca" opacity="0.9"/>
+    <rect x="480" y="247" width="64" height="5" rx="2.5" fill="#f87171" opacity="0.65"/>
+    <rect x="524" y="261" width="62" height="16" rx="5" fill="#ef4444"/>
+    <rect x="537" y="266.5" width="36" height="5" rx="2.5" fill="#ffffff" opacity="0.95"/>
+  </g>
+</svg>
