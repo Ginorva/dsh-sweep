@@ -1,6 +1,6 @@
 {
   "name": "dsh-sweep-orb",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Draggable floating orb cleaner for DeepSeek Harness: smart temp/cache scanning with nested-Git noise filtering, multi-project batch sweep, reversible quarantine with one-click restore, confirmed purge, and opt-in safe auto-quarantine.",
   "license": "MIT",
   "author": "Ginorva",
