@@ -431,7 +431,7 @@ try {
 
   await test('client module registers shell.overlay orb and manifest metadata is complete', () => {
     const pkg = JSON.parse(readFileSync(join(PKG_DIR, 'package.json'), 'utf-8'))
-    assert.equal(pkg.name, 'dsh-sweep')
+    assert.equal(pkg.name, 'dsh-sweep-orb')
     assert.equal(existsSync(join(PKG_DIR, 'icon.svg')), true)
     assert.equal(existsSync(join(PKG_DIR, 'locale', 'zh.json')), true)
     assert.equal(existsSync(join(PKG_DIR, 'locale', 'en.json')), true)

@@ -3,6 +3,8 @@
 [![license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
 > DSH 全局**可拖动悬浮球**临时文件清理插件（零外部依赖，Node.js `>= 20`）：智能降噪识别、全部项目批量清理、默认移入隔离区一键恢复、二次确认彻底删除与可选自动护航。
+>
+> 说明：npm 包名为 **`dsh-sweep-orb`**（GitHub 仓库仍为 `Ginorva/dsh-sweep`，以避开 npm 上无关同名占位包）。
 
 [English](./README.md) | 中文 | [GitHub](https://github.com/Ginorva/dsh-sweep) | [Gitee](https://gitee.com/ginorva/dsh-sweep)
 

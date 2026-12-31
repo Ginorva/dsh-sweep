@@ -1,6 +1,9 @@
 node_modules/
 .dsh-sweep/
+.dsh-*/
+docs/灵感挖掘/
 .test-tmp-parent/
+*.tgz
 *.bak
 *.tmp*
 *.log

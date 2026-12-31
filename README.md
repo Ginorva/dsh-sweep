@@ -3,6 +3,8 @@
 [![license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
 > Draggable floating orb cleaner for DeepSeek Harness: scan leftover temporary and cache files with nested-Git noise filtering, batch-clean across all workspaces, move items into a reversible quarantine with one-click restore, and purge only after explicit confirmation.
+>
+> Note: the npm package name is **`dsh-sweep-orb`** (the GitHub repository remains `Ginorva/dsh-sweep`).
 
 English | [中文](./README.zh.md) | [GitHub](https://github.com/Ginorva/dsh-sweep) | [Gitee](https://gitee.com/ginorva/dsh-sweep)
 
