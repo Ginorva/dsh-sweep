@@ -484,7 +484,7 @@ try {
     try {
       const code = readFileSync(join(PKG_DIR, 'lib', 'client.js'), 'utf-8')
       new Function(code)()
-      assert.ok(loadedDef && loadedDef.id === 'dsh-sweep')
+      assert.ok(loadedDef && loadedDef.id === pkg.name, `ModuleLoader id must match package.json name (${pkg.name}), got ${loadedDef?.id}`)
       const mod = loadedDef.factory(() => fakeReact)
       assert.deepEqual(mod.inject, ['slots'])
       let registeredSlot = null
